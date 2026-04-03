@@ -19,11 +19,13 @@ Route::inertia('/', 'welcome')->name('home');
 
 // ? Sin embargo, se recomienda usar controladores para una mejor legibilidad del codigo, como por ejemplo:
 Route::inertia('/test/create', 'testCreate')->name('testCreate');
-Route::get('/test', [TestController::class, 'showAll'])->name('testIndex');
-Route::get('/test/{id}', [TestController::class, 'test'])->name('test');
-
-Route::get('/test/edit/{id}', [TestController::class, 'edit'])->name('testEdit');
-Route::put('/test/edit/{id}', [TestController::class, 'update'])->name('testUpdate');
-
-Route::post('/test/create', [TestController::class, 'store'])->name('testStore');
-Route::delete('/test/delete/{id}', [TestController::class, 'delete'])->name('testDelete');
+Route::controller(TestController::class)->group(function () {
+    Route::get('/test', 'showAll')->name('testIndex');
+    Route::get('/test/{id}', 'test')->name('test');
+    
+    Route::get('/test/edit/{id}', 'edit')->name('testEdit');
+    Route::put('/test/edit/{id}', 'update')->name('testUpdate');
+    
+    Route::post('/test/create', 'store')->name('testStore');
+    Route::delete('/test/delete/{id}', 'delete')->name('testDelete');
+});
